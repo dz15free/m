@@ -2,7 +2,7 @@
  "_source": "3PS/4PS/5PS Annual allotment & Sequence repartition (منشور للعموم)، منقول يدويًا. الأسابيع تقديرية: حصتان في الأسبوع، وكل فصل يبدأ من أول أسبوع فيه (2، 16، 24)، وأسبوع «Pause» للتقويم والمعالجة بعد مقاطع الفصل.",
  "termStarts": [2, 16, 24],
  "3AP": {
-  "rubrics": [["I sing and have fun", "I listen and repeat"], ["I read and discover"], ["I read and write"], ["I play roles"]],
+  "rubrics": [["I sing and have fun", "I listen and repeat"], ["I read and discover"], ["I read and write"], ["I play the role"]],
   "sequences": [
    {"n": 1, "title": "Family and Friends", "term": 1, "sections": [
     {"title": "Family", "objectives": ["Introduce family members (family relationship and name).", "Ask and answer questions about family members.", "Greet people and take leave."], "lexis": "Greetings; father, mother, brother, sister, grandparents; numbers (0-10)", "grammar": "Present simple: to be, to have; What, how old…?; pronouns I, you, he, she, it", "phonics": "Letters of the alphabet in simple words; vowel sound /i/"},
@@ -25,7 +25,7 @@
   ]
  },
  "4AP": {
-  "rubrics": [["I sing and have fun", "I listen and repeat"], ["I read and discover"], ["I read and enjoy"], ["I read and write"], ["I play roles"]],
+  "rubrics": [["I sing and have fun", "I listen and repeat"], ["I read and discover"], ["I read and enjoy"], ["I read and write"], ["I play the role"]],
   "sequences": [
    {"n": 1, "title": "Family and Friends", "term": 1, "sections": [
     {"title": "Family", "objectives": ["Introduce family members (family relationship, name, age, place of residence).", "Ask and answer questions about family members (name, age)."], "lexis": "Greetings; family and extended family members; numbers (0-30); jobs (-er, -or, -ist); to be, to live, to have", "grammar": "Present simple (to be, to live, to have); personal pronouns; possessive adjectives; a/an; in; who, how old, what", "phonics": "The sounds /i/ vs /iː/"},
