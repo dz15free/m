@@ -4,7 +4,7 @@
  "subject": "en",
  "title": "اللغة الإنجليزية — السنة الخامسة ابتدائي",
  "source": {
-  "ar": "التوزيع السنوي وتوزيع حصص المقاطع الرسمي 2026/2027 (Annual allotment & Sequence repartition) بعناوين الحصص الرسمية؛ سير الحصص من مذكرات الحصص (Lesson Plans) حيث تطابقت؛ الأسابيع تقديرية (حصتان أسبوعيًا)",
+  "ar": "التوزيع السنوي وتوزيع حصص المقاطع الرسمي 2026/2027 (Annual allotment & Sequence repartition) بعناوين الحصص الرسمية، مع أسابيع المراجعة والمعالجة واختبار كل فصل؛ سير الحصص من مذكرات الحصص (Lesson Plans) حيث تطابقت؛ الأسابيع تقديرية (حصتان أسبوعيًا)",
   "fr": "Annual allotment & sequence repartition (partagé publiquement) ; semaines estimées (2 séances/semaine)"
  },
  "weekMode": "absolute",
@@ -394,6 +394,114 @@
   },
   {
    "order": 17,
+   "segment": 1,
+   "segmentTitle": "Sequence 1: Jobs, Occupations and Hobbies",
+   "unitKind": "week",
+   "unit": 10,
+   "session": "Revision & remediation — Session 1 (45 mn)",
+   "activity": "English",
+   "domain": "Remediation",
+   "topic": "Remediation — Revision of term 1 sequences (oral skills)",
+   "materials": "Pupil's book, flashcards, worksheets, board",
+   "objectives": [
+    "Consolidate and remediate the term's vocabulary, structures and sounds."
+   ],
+   "body": "",
+   "pages": [],
+   "sample": false
+  },
+  {
+   "order": 18,
+   "segment": 1,
+   "segmentTitle": "Sequence 1: Jobs, Occupations and Hobbies",
+   "unitKind": "week",
+   "unit": 10,
+   "session": "Revision & remediation — Session 2 (45 mn)",
+   "activity": "English",
+   "domain": "Remediation",
+   "topic": "Remediation — Revision of term 1 sequences (written skills)",
+   "materials": "Pupil's book, flashcards, worksheets, board",
+   "objectives": [
+    "Consolidate and remediate the term's vocabulary, structures and sounds."
+   ],
+   "body": "",
+   "pages": [],
+   "sample": false
+  },
+  {
+   "order": 19,
+   "segment": 1,
+   "segmentTitle": "Sequence 1: Jobs, Occupations and Hobbies",
+   "unitKind": "week",
+   "unit": 11,
+   "session": "Revision & remediation — Session 1 (45 mn)",
+   "activity": "English",
+   "domain": "Remediation",
+   "topic": "Remediation — Revision of term 1 sequences (oral skills)",
+   "materials": "Pupil's book, flashcards, worksheets, board",
+   "objectives": [
+    "Consolidate and remediate the term's vocabulary, structures and sounds."
+   ],
+   "body": "",
+   "pages": [],
+   "sample": false
+  },
+  {
+   "order": 20,
+   "segment": 1,
+   "segmentTitle": "Sequence 1: Jobs, Occupations and Hobbies",
+   "unitKind": "week",
+   "unit": 11,
+   "session": "Revision & remediation — Session 2 (45 mn)",
+   "activity": "English",
+   "domain": "Remediation",
+   "topic": "Remediation — Revision of term 1 sequences (written skills)",
+   "materials": "Pupil's book, flashcards, worksheets, board",
+   "objectives": [
+    "Consolidate and remediate the term's vocabulary, structures and sounds."
+   ],
+   "body": "",
+   "pages": [],
+   "sample": false
+  },
+  {
+   "order": 21,
+   "segment": 1,
+   "segmentTitle": "Sequence 1: Jobs, Occupations and Hobbies",
+   "unitKind": "week",
+   "unit": 12,
+   "session": "Term 1 exam — Session 1 (45 mn)",
+   "activity": "English",
+   "domain": "Assessment",
+   "topic": "Assessment — Term 1 English exam",
+   "materials": "Pupil's book, flashcards, worksheets, board",
+   "objectives": [
+    "Check the level of achievement of the term's competencies."
+   ],
+   "body": "",
+   "pages": [],
+   "sample": false
+  },
+  {
+   "order": 22,
+   "segment": 1,
+   "segmentTitle": "Sequence 1: Jobs, Occupations and Hobbies",
+   "unitKind": "week",
+   "unit": 12,
+   "session": "Term 1 exam — Session 2 (45 mn)",
+   "activity": "English",
+   "domain": "Assessment",
+   "topic": "Assessment — Term 1 English exam correction and feedback",
+   "materials": "Pupil's book, flashcards, worksheets, board",
+   "objectives": [
+    "Check the level of achievement of the term's competencies."
+   ],
+   "body": "",
+   "pages": [],
+   "sample": false
+  },
+  {
+   "order": 23,
    "segment": 2,
    "segmentTitle": "Sequence 2: Hometown/City/Village: Amenities, Directions & Signs",
    "unitKind": "week",
@@ -415,7 +523,7 @@
    "sample": false
   },
   {
-   "order": 18,
+   "order": 24,
    "segment": 2,
    "segmentTitle": "Sequence 2: Hometown/City/Village: Amenities, Directions & Signs",
    "unitKind": "week",
@@ -438,7 +546,7 @@
    "sample": false
   },
   {
-   "order": 19,
+   "order": 25,
    "segment": 2,
    "segmentTitle": "Sequence 2: Hometown/City/Village: Amenities, Directions & Signs",
    "unitKind": "week",
@@ -461,7 +569,7 @@
    "sample": false
   },
   {
-   "order": 20,
+   "order": 26,
    "segment": 2,
    "segmentTitle": "Sequence 2: Hometown/City/Village: Amenities, Directions & Signs",
    "unitKind": "week",
@@ -484,7 +592,7 @@
    "sample": false
   },
   {
-   "order": 21,
+   "order": 27,
    "segment": 2,
    "segmentTitle": "Sequence 2: Hometown/City/Village: Amenities, Directions & Signs",
    "unitKind": "week",
@@ -507,7 +615,7 @@
    "sample": false
   },
   {
-   "order": 22,
+   "order": 28,
    "segment": 2,
    "segmentTitle": "Sequence 2: Hometown/City/Village: Amenities, Directions & Signs",
    "unitKind": "week",
@@ -530,7 +638,7 @@
    "sample": false
   },
   {
-   "order": 23,
+   "order": 29,
    "segment": 2,
    "segmentTitle": "Sequence 2: Hometown/City/Village: Amenities, Directions & Signs",
    "unitKind": "week",
@@ -552,7 +660,7 @@
    "sample": false
   },
   {
-   "order": 24,
+   "order": 30,
    "segment": 2,
    "segmentTitle": "Sequence 2: Hometown/City/Village: Amenities, Directions & Signs",
    "unitKind": "week",
@@ -574,7 +682,7 @@
    "sample": false
   },
   {
-   "order": 25,
+   "order": 31,
    "segment": 2,
    "segmentTitle": "Sequence 2: Hometown/City/Village: Amenities, Directions & Signs",
    "unitKind": "week",
@@ -596,7 +704,7 @@
    "sample": false
   },
   {
-   "order": 26,
+   "order": 32,
    "segment": 2,
    "segmentTitle": "Sequence 2: Hometown/City/Village: Amenities, Directions & Signs",
    "unitKind": "week",
@@ -618,7 +726,7 @@
    "sample": false
   },
   {
-   "order": 27,
+   "order": 33,
    "segment": 2,
    "segmentTitle": "Sequence 2: Hometown/City/Village: Amenities, Directions & Signs",
    "unitKind": "week",
@@ -640,7 +748,7 @@
    "sample": false
   },
   {
-   "order": 28,
+   "order": 34,
    "segment": 2,
    "segmentTitle": "Sequence 2: Hometown/City/Village: Amenities, Directions & Signs",
    "unitKind": "week",
@@ -662,11 +770,11 @@
    "sample": false
   },
   {
-   "order": 29,
+   "order": 35,
    "segment": 2,
    "segmentTitle": "Sequence 2: Hometown/City/Village: Amenities, Directions & Signs",
    "unitKind": "week",
-   "unit": 22,
+   "unit": 23,
    "session": "Section 2 (Directions & Signs) — Session 5: I learn and enjoy (45 mn)",
    "activity": "English",
    "domain": "I learn and enjoy",
@@ -684,11 +792,11 @@
    "sample": false
   },
   {
-   "order": 30,
+   "order": 36,
    "segment": 2,
    "segmentTitle": "Sequence 2: Hometown/City/Village: Amenities, Directions & Signs",
    "unitKind": "week",
-   "unit": 22,
+   "unit": 23,
    "session": "Section 2 (Directions & Signs) — Session 6: I learn to write (45 mn)",
    "activity": "English",
    "domain": "I learn to write",
@@ -705,11 +813,11 @@
    "sample": false
   },
   {
-   "order": 31,
+   "order": 37,
    "segment": 2,
    "segmentTitle": "Sequence 2: Hometown/City/Village: Amenities, Directions & Signs",
    "unitKind": "week",
-   "unit": 23,
+   "unit": 24,
    "session": "Section 2 (Directions & Signs) — Session 7: I write (45 mn)",
    "activity": "English",
    "domain": "I write",
@@ -726,11 +834,11 @@
    "sample": false
   },
   {
-   "order": 32,
+   "order": 38,
    "segment": 2,
    "segmentTitle": "Sequence 2: Hometown/City/Village: Amenities, Directions & Signs",
    "unitKind": "week",
-   "unit": 23,
+   "unit": 24,
    "session": "Section 2 (Directions & Signs) — Session 8: I check my progress (45 mn)",
    "activity": "English",
    "domain": "I check my progress",
@@ -747,11 +855,47 @@
    "sample": false
   },
   {
-   "order": 33,
+   "order": 39,
+   "segment": 2,
+   "segmentTitle": "Sequence 2: Hometown/City/Village: Amenities, Directions & Signs",
+   "unitKind": "week",
+   "unit": 22,
+   "session": "Term 2 exam — Session 1 (45 mn)",
+   "activity": "English",
+   "domain": "Assessment",
+   "topic": "Assessment — Term 2 English exam",
+   "materials": "Pupil's book, flashcards, worksheets, board",
+   "objectives": [
+    "Check the level of achievement of the term's competencies."
+   ],
+   "body": "",
+   "pages": [],
+   "sample": false
+  },
+  {
+   "order": 40,
+   "segment": 2,
+   "segmentTitle": "Sequence 2: Hometown/City/Village: Amenities, Directions & Signs",
+   "unitKind": "week",
+   "unit": 22,
+   "session": "Term 2 exam — Session 2 (45 mn)",
+   "activity": "English",
+   "domain": "Assessment",
+   "topic": "Assessment — Term 2 English exam correction and feedback",
+   "materials": "Pupil's book, flashcards, worksheets, board",
+   "objectives": [
+    "Check the level of achievement of the term's competencies."
+   ],
+   "body": "",
+   "pages": [],
+   "sample": false
+  },
+  {
+   "order": 41,
    "segment": 3,
    "segmentTitle": "Sequence 3: Holidays and Travelling",
    "unitKind": "week",
-   "unit": 24,
+   "unit": 25,
    "session": "Section 1 (Holidays) — Session 1: I get ready (45 mn)",
    "activity": "English",
    "domain": "I get ready",
@@ -769,11 +913,11 @@
    "sample": false
   },
   {
-   "order": 34,
+   "order": 42,
    "segment": 3,
    "segmentTitle": "Sequence 3: Holidays and Travelling",
    "unitKind": "week",
-   "unit": 24,
+   "unit": 25,
    "session": "Section 1 (Holidays) — Session 2: I listen and interact (45 mn)",
    "activity": "English",
    "domain": "I listen and interact",
@@ -792,11 +936,11 @@
    "sample": false
   },
   {
-   "order": 35,
+   "order": 43,
    "segment": 3,
    "segmentTitle": "Sequence 3: Holidays and Travelling",
    "unitKind": "week",
-   "unit": 25,
+   "unit": 26,
    "session": "Section 1 (Holidays) — Session 3: I listen and discover (45 mn)",
    "activity": "English",
    "domain": "I listen and discover",
@@ -815,11 +959,11 @@
    "sample": false
   },
   {
-   "order": 36,
+   "order": 44,
    "segment": 3,
    "segmentTitle": "Sequence 3: Holidays and Travelling",
    "unitKind": "week",
-   "unit": 25,
+   "unit": 26,
    "session": "Section 1 (Holidays) — Session 4: I read and understand (45 mn)",
    "activity": "English",
    "domain": "I read and understand",
@@ -838,11 +982,11 @@
    "sample": false
   },
   {
-   "order": 37,
+   "order": 45,
    "segment": 3,
    "segmentTitle": "Sequence 3: Holidays and Travelling",
    "unitKind": "week",
-   "unit": 26,
+   "unit": 27,
    "session": "Section 1 (Holidays) — Session 5: I read and discover (45 mn)",
    "activity": "English",
    "domain": "I read and discover",
@@ -861,11 +1005,11 @@
    "sample": false
   },
   {
-   "order": 38,
+   "order": 46,
    "segment": 3,
    "segmentTitle": "Sequence 3: Holidays and Travelling",
    "unitKind": "week",
-   "unit": 26,
+   "unit": 27,
    "session": "Section 1 (Holidays) — Session 6: I learn and enjoy (45 mn)",
    "activity": "English",
    "domain": "I learn and enjoy",
@@ -884,11 +1028,11 @@
    "sample": false
   },
   {
-   "order": 39,
+   "order": 47,
    "segment": 3,
    "segmentTitle": "Sequence 3: Holidays and Travelling",
    "unitKind": "week",
-   "unit": 27,
+   "unit": 28,
    "session": "Section 1 (Holidays) — Session 7: I learn to write (45 mn)",
    "activity": "English",
    "domain": "I learn to write",
@@ -906,11 +1050,11 @@
    "sample": false
   },
   {
-   "order": 40,
+   "order": 48,
    "segment": 3,
    "segmentTitle": "Sequence 3: Holidays and Travelling",
    "unitKind": "week",
-   "unit": 27,
+   "unit": 28,
    "session": "Section 1 (Holidays) — Session 8: I write (45 mn)",
    "activity": "English",
    "domain": "I write",
@@ -928,11 +1072,11 @@
    "sample": false
   },
   {
-   "order": 41,
+   "order": 49,
    "segment": 3,
    "segmentTitle": "Sequence 3: Holidays and Travelling",
    "unitKind": "week",
-   "unit": 28,
+   "unit": 29,
    "session": "Section 2 (Travelling) — Session 1: I listen and interact (45 mn)",
    "activity": "English",
    "domain": "I listen and interact",
@@ -951,11 +1095,11 @@
    "sample": false
   },
   {
-   "order": 42,
+   "order": 50,
    "segment": 3,
    "segmentTitle": "Sequence 3: Holidays and Travelling",
    "unitKind": "week",
-   "unit": 28,
+   "unit": 29,
    "session": "Section 2 (Travelling) — Session 2: I listen and discover (45 mn)",
    "activity": "English",
    "domain": "I listen and discover",
@@ -974,11 +1118,11 @@
    "sample": false
   },
   {
-   "order": 43,
+   "order": 51,
    "segment": 3,
    "segmentTitle": "Sequence 3: Holidays and Travelling",
    "unitKind": "week",
-   "unit": 29,
+   "unit": 30,
    "session": "Section 2 (Travelling) — Session 3: I read and understand (45 mn)",
    "activity": "English",
    "domain": "I read and understand",
@@ -997,11 +1141,11 @@
    "sample": false
   },
   {
-   "order": 44,
+   "order": 52,
    "segment": 3,
    "segmentTitle": "Sequence 3: Holidays and Travelling",
    "unitKind": "week",
-   "unit": 29,
+   "unit": 30,
    "session": "Section 2 (Travelling) — Session 4: I read and discover (45 mn)",
    "activity": "English",
    "domain": "I read and discover",
@@ -1020,11 +1164,11 @@
    "sample": false
   },
   {
-   "order": 45,
+   "order": 53,
    "segment": 3,
    "segmentTitle": "Sequence 3: Holidays and Travelling",
    "unitKind": "week",
-   "unit": 30,
+   "unit": 31,
    "session": "Section 2 (Travelling) — Session 5: I learn and enjoy (45 mn)",
    "activity": "English",
    "domain": "I learn and enjoy",
@@ -1043,11 +1187,11 @@
    "sample": false
   },
   {
-   "order": 46,
+   "order": 54,
    "segment": 3,
    "segmentTitle": "Sequence 3: Holidays and Travelling",
    "unitKind": "week",
-   "unit": 30,
+   "unit": 31,
    "session": "Section 2 (Travelling) — Session 6: I learn to write (45 mn)",
    "activity": "English",
    "domain": "I learn to write",
@@ -1065,11 +1209,11 @@
    "sample": false
   },
   {
-   "order": 47,
+   "order": 55,
    "segment": 3,
    "segmentTitle": "Sequence 3: Holidays and Travelling",
    "unitKind": "week",
-   "unit": 31,
+   "unit": 33,
    "session": "Section 2 (Travelling) — Session 7: I write (45 mn)",
    "activity": "English",
    "domain": "I write",
@@ -1087,11 +1231,11 @@
    "sample": false
   },
   {
-   "order": 48,
+   "order": 56,
    "segment": 3,
    "segmentTitle": "Sequence 3: Holidays and Travelling",
    "unitKind": "week",
-   "unit": 31,
+   "unit": 33,
    "session": "Section 2 (Travelling) — Session 8: I check my progress (45 mn)",
    "activity": "English",
    "domain": "I check my progress",
@@ -1103,6 +1247,42 @@
     "Lexis: Car, plane, bike, boat, train, metro…",
     "Grammar: Present simple: to like/love/enjoy/prefer; prepositions by, on",
     "Phonics: Intonation; exclamations; target sounds (revision)"
+   ],
+   "body": "",
+   "pages": [],
+   "sample": false
+  },
+  {
+   "order": 57,
+   "segment": 3,
+   "segmentTitle": "Sequence 3: Holidays and Travelling",
+   "unitKind": "week",
+   "unit": 32,
+   "session": "Term 3 exam — Session 1 (45 mn)",
+   "activity": "English",
+   "domain": "Assessment",
+   "topic": "Assessment — Term 3 English exam",
+   "materials": "Pupil's book, flashcards, worksheets, board",
+   "objectives": [
+    "Check the level of achievement of the term's competencies."
+   ],
+   "body": "",
+   "pages": [],
+   "sample": false
+  },
+  {
+   "order": 58,
+   "segment": 3,
+   "segmentTitle": "Sequence 3: Holidays and Travelling",
+   "unitKind": "week",
+   "unit": 32,
+   "session": "Term 3 exam — Session 2 (45 mn)",
+   "activity": "English",
+   "domain": "Assessment",
+   "topic": "Assessment — Term 3 English exam correction and feedback",
+   "materials": "Pupil's book, flashcards, worksheets, board",
+   "objectives": [
+    "Check the level of achievement of the term's competencies."
    ],
    "body": "",
    "pages": [],

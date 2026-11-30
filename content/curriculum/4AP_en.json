@@ -4,7 +4,7 @@
  "subject": "en",
  "title": "اللغة الإنجليزية — السنة الرابعة ابتدائي",
  "source": {
-  "ar": "التوزيع السنوي وتوزيع حصص المقاطع الرسمي 2026/2027 (Annual allotment & Sequence repartition) بعناوين الحصص الرسمية؛ سير الحصص من مذكرات الحصص (Lesson Plans) حيث تطابقت؛ الأسابيع تقديرية (حصتان أسبوعيًا)",
+  "ar": "التوزيع السنوي وتوزيع حصص المقاطع الرسمي 2026/2027 (Annual allotment & Sequence repartition) بعناوين الحصص الرسمية، مع أسابيع المراجعة والمعالجة واختبار كل فصل؛ سير الحصص من مذكرات الحصص (Lesson Plans) حيث تطابقت؛ الأسابيع تقديرية (حصتان أسبوعيًا)",
   "fr": "Annual allotment & sequence repartition (partagé publiquement) ; semaines estimées (2 séances/semaine)"
  },
  "weekMode": "absolute",
@@ -478,6 +478,42 @@
   },
   {
    "order": 21,
+   "segment": 2,
+   "segmentTitle": "Sequence 2: School",
+   "unitKind": "week",
+   "unit": 12,
+   "session": "Term 1 exam — Session 1 (60 mn)",
+   "activity": "English",
+   "domain": "Assessment",
+   "topic": "Assessment — Term 1 English exam",
+   "materials": "Pupil's book, flashcards, worksheets, board",
+   "objectives": [
+    "Check the level of achievement of the term's competencies."
+   ],
+   "body": "",
+   "pages": [],
+   "sample": false
+  },
+  {
+   "order": 22,
+   "segment": 2,
+   "segmentTitle": "Sequence 2: School",
+   "unitKind": "week",
+   "unit": 12,
+   "session": "Term 1 exam — Session 2 (60 mn)",
+   "activity": "English",
+   "domain": "Assessment",
+   "topic": "Assessment — Term 1 English exam correction and feedback",
+   "materials": "Pupil's book, flashcards, worksheets, board",
+   "objectives": [
+    "Check the level of achievement of the term's competencies."
+   ],
+   "body": "",
+   "pages": [],
+   "sample": false
+  },
+  {
+   "order": 23,
    "segment": 3,
    "segmentTitle": "Sequence 3: Fun Time and Games",
    "unitKind": "week",
@@ -500,7 +536,7 @@
    "sample": false
   },
   {
-   "order": 22,
+   "order": 24,
    "segment": 3,
    "segmentTitle": "Sequence 3: Fun Time and Games",
    "unitKind": "week",
@@ -523,7 +559,7 @@
    "sample": false
   },
   {
-   "order": 23,
+   "order": 25,
    "segment": 3,
    "segmentTitle": "Sequence 3: Fun Time and Games",
    "unitKind": "week",
@@ -545,7 +581,7 @@
    "sample": false
   },
   {
-   "order": 24,
+   "order": 26,
    "segment": 3,
    "segmentTitle": "Sequence 3: Fun Time and Games",
    "unitKind": "week",
@@ -568,7 +604,7 @@
    "sample": false
   },
   {
-   "order": 25,
+   "order": 27,
    "segment": 3,
    "segmentTitle": "Sequence 3: Fun Time and Games",
    "unitKind": "week",
@@ -591,7 +627,7 @@
    "sample": false
   },
   {
-   "order": 26,
+   "order": 28,
    "segment": 3,
    "segmentTitle": "Sequence 3: Fun Time and Games",
    "unitKind": "week",
@@ -614,7 +650,7 @@
    "sample": false
   },
   {
-   "order": 27,
+   "order": 29,
    "segment": 3,
    "segmentTitle": "Sequence 3: Fun Time and Games",
    "unitKind": "week",
@@ -637,7 +673,7 @@
    "sample": false
   },
   {
-   "order": 28,
+   "order": 30,
    "segment": 3,
    "segmentTitle": "Sequence 3: Fun Time and Games",
    "unitKind": "week",
@@ -659,7 +695,7 @@
    "sample": false
   },
   {
-   "order": 29,
+   "order": 31,
    "segment": 3,
    "segmentTitle": "Sequence 3: Fun Time and Games",
    "unitKind": "week",
@@ -682,7 +718,7 @@
    "sample": false
   },
   {
-   "order": 30,
+   "order": 32,
    "segment": 3,
    "segmentTitle": "Sequence 3: Fun Time and Games",
    "unitKind": "week",
@@ -705,7 +741,7 @@
    "sample": false
   },
   {
-   "order": 31,
+   "order": 33,
    "segment": 4,
    "segmentTitle": "Sequence 4: Food and Health",
    "unitKind": "week",
@@ -728,7 +764,7 @@
    "sample": false
   },
   {
-   "order": 32,
+   "order": 34,
    "segment": 4,
    "segmentTitle": "Sequence 4: Food and Health",
    "unitKind": "week",
@@ -751,11 +787,11 @@
    "sample": false
   },
   {
-   "order": 33,
+   "order": 35,
    "segment": 4,
    "segmentTitle": "Sequence 4: Food and Health",
    "unitKind": "week",
-   "unit": 22,
+   "unit": 23,
    "session": "Section 1 (Healthy Food) — Session 3: I read and enjoy (60 mn)",
    "activity": "English",
    "domain": "I read and enjoy",
@@ -773,11 +809,11 @@
    "sample": false
   },
   {
-   "order": 34,
+   "order": 36,
    "segment": 4,
    "segmentTitle": "Sequence 4: Food and Health",
    "unitKind": "week",
-   "unit": 22,
+   "unit": 23,
    "session": "Section 1 (Healthy Food) — Session 4: I read and write (60 mn)",
    "activity": "English",
    "domain": "I read and write",
@@ -796,11 +832,11 @@
    "sample": false
   },
   {
-   "order": 35,
+   "order": 37,
    "segment": 4,
    "segmentTitle": "Sequence 4: Food and Health",
    "unitKind": "week",
-   "unit": 23,
+   "unit": 24,
    "session": "Section 1 (Healthy Food) — Session 5: I play the role (60 mn)",
    "activity": "English",
    "domain": "I play the role",
@@ -819,11 +855,11 @@
    "sample": false
   },
   {
-   "order": 36,
+   "order": 38,
    "segment": 4,
    "segmentTitle": "Sequence 4: Food and Health",
    "unitKind": "week",
-   "unit": 23,
+   "unit": 24,
    "session": "Section 2 (Health) — Session 1: I sing and have fun & I listen and repeat (60 mn)",
    "activity": "English",
    "domain": "I sing and have fun & I listen and repeat",
@@ -842,11 +878,11 @@
    "sample": false
   },
   {
-   "order": 37,
+   "order": 39,
    "segment": 4,
    "segmentTitle": "Sequence 4: Food and Health",
    "unitKind": "week",
-   "unit": 24,
+   "unit": 25,
    "session": "Section 2 (Health) — Session 2: I read and discover (60 mn)",
    "activity": "English",
    "domain": "I read and discover",
@@ -865,11 +901,11 @@
    "sample": false
   },
   {
-   "order": 38,
+   "order": 40,
    "segment": 4,
    "segmentTitle": "Sequence 4: Food and Health",
    "unitKind": "week",
-   "unit": 24,
+   "unit": 25,
    "session": "Section 2 (Health) — Session 3: I read and enjoy (60 mn)",
    "activity": "English",
    "domain": "I read and enjoy",
@@ -887,11 +923,11 @@
    "sample": false
   },
   {
-   "order": 39,
+   "order": 41,
    "segment": 4,
    "segmentTitle": "Sequence 4: Food and Health",
    "unitKind": "week",
-   "unit": 25,
+   "unit": 26,
    "session": "Section 2 (Health) — Session 4: I read and write (60 mn)",
    "activity": "English",
    "domain": "I read and write",
@@ -910,11 +946,11 @@
    "sample": false
   },
   {
-   "order": 40,
+   "order": 42,
    "segment": 4,
    "segmentTitle": "Sequence 4: Food and Health",
    "unitKind": "week",
-   "unit": 25,
+   "unit": 26,
    "session": "Section 2 (Health) — Session 5: I play the role (60 mn)",
    "activity": "English",
    "domain": "I play the role",
@@ -933,11 +969,47 @@
    "sample": false
   },
   {
-   "order": 41,
+   "order": 43,
+   "segment": 4,
+   "segmentTitle": "Sequence 4: Food and Health",
+   "unitKind": "week",
+   "unit": 22,
+   "session": "Term 2 exam — Session 1 (60 mn)",
+   "activity": "English",
+   "domain": "Assessment",
+   "topic": "Assessment — Term 2 English exam",
+   "materials": "Pupil's book, flashcards, worksheets, board",
+   "objectives": [
+    "Check the level of achievement of the term's competencies."
+   ],
+   "body": "",
+   "pages": [],
+   "sample": false
+  },
+  {
+   "order": 44,
+   "segment": 4,
+   "segmentTitle": "Sequence 4: Food and Health",
+   "unitKind": "week",
+   "unit": 22,
+   "session": "Term 2 exam — Session 2 (60 mn)",
+   "activity": "English",
+   "domain": "Assessment",
+   "topic": "Assessment — Term 2 English exam correction and feedback",
+   "materials": "Pupil's book, flashcards, worksheets, board",
+   "objectives": [
+    "Check the level of achievement of the term's competencies."
+   ],
+   "body": "",
+   "pages": [],
+   "sample": false
+  },
+  {
+   "order": 45,
    "segment": 5,
    "segmentTitle": "Sequence 5: Animals",
    "unitKind": "week",
-   "unit": 24,
+   "unit": 27,
    "session": "Section 1 (Farm) — Session 1: I sing and have fun & I listen and repeat (60 mn)",
    "activity": "English",
    "domain": "I sing and have fun & I listen and repeat",
@@ -956,11 +1028,11 @@
    "sample": false
   },
   {
-   "order": 42,
+   "order": 46,
    "segment": 5,
    "segmentTitle": "Sequence 5: Animals",
    "unitKind": "week",
-   "unit": 24,
+   "unit": 27,
    "session": "Section 1 (Farm) — Session 2: I read and discover (60 mn)",
    "activity": "English",
    "domain": "I read and discover",
@@ -979,11 +1051,11 @@
    "sample": false
   },
   {
-   "order": 43,
+   "order": 47,
    "segment": 5,
    "segmentTitle": "Sequence 5: Animals",
    "unitKind": "week",
-   "unit": 25,
+   "unit": 28,
    "session": "Section 1 (Farm) — Session 3: I read and enjoy (60 mn)",
    "activity": "English",
    "domain": "I read and enjoy",
@@ -1001,11 +1073,11 @@
    "sample": false
   },
   {
-   "order": 44,
+   "order": 48,
    "segment": 5,
    "segmentTitle": "Sequence 5: Animals",
    "unitKind": "week",
-   "unit": 25,
+   "unit": 28,
    "session": "Section 1 (Farm) — Session 4: I read and write (60 mn)",
    "activity": "English",
    "domain": "I read and write",
@@ -1024,11 +1096,11 @@
    "sample": false
   },
   {
-   "order": 45,
+   "order": 49,
    "segment": 5,
    "segmentTitle": "Sequence 5: Animals",
    "unitKind": "week",
-   "unit": 26,
+   "unit": 29,
    "session": "Section 1 (Farm) — Session 5: I play the role (60 mn)",
    "activity": "English",
    "domain": "I play the role",
@@ -1047,11 +1119,11 @@
    "sample": false
   },
   {
-   "order": 46,
+   "order": 50,
    "segment": 5,
    "segmentTitle": "Sequence 5: Animals",
    "unitKind": "week",
-   "unit": 26,
+   "unit": 29,
    "session": "Section 2 (Zoo) — Session 1: I sing and have fun & I listen and repeat (60 mn)",
    "activity": "English",
    "domain": "I sing and have fun & I listen and repeat",
@@ -1070,11 +1142,11 @@
    "sample": false
   },
   {
-   "order": 47,
+   "order": 51,
    "segment": 5,
    "segmentTitle": "Sequence 5: Animals",
    "unitKind": "week",
-   "unit": 27,
+   "unit": 30,
    "session": "Section 2 (Zoo) — Session 2: I read and discover (60 mn)",
    "activity": "English",
    "domain": "I read and discover",
@@ -1093,11 +1165,11 @@
    "sample": false
   },
   {
-   "order": 48,
+   "order": 52,
    "segment": 5,
    "segmentTitle": "Sequence 5: Animals",
    "unitKind": "week",
-   "unit": 27,
+   "unit": 30,
    "session": "Section 2 (Zoo) — Session 3: I read and enjoy (60 mn)",
    "activity": "English",
    "domain": "I read and enjoy",
@@ -1115,11 +1187,11 @@
    "sample": false
   },
   {
-   "order": 49,
+   "order": 53,
    "segment": 5,
    "segmentTitle": "Sequence 5: Animals",
    "unitKind": "week",
-   "unit": 28,
+   "unit": 31,
    "session": "Section 2 (Zoo) — Session 4: I read and write (60 mn)",
    "activity": "English",
    "domain": "I read and write",
@@ -1138,11 +1210,11 @@
    "sample": false
   },
   {
-   "order": 50,
+   "order": 54,
    "segment": 5,
    "segmentTitle": "Sequence 5: Animals",
    "unitKind": "week",
-   "unit": 28,
+   "unit": 31,
    "session": "Section 2 (Zoo) — Session 5: I play the role (60 mn)",
    "activity": "English",
    "domain": "I play the role",
@@ -1157,6 +1229,42 @@
     "Phonics: Review of the sounds of previous sequences"
    ],
    "body": "Domain: Oral\nObjective: By the end of the lesson, my learners will be able to play roles about zoo animals and present themselves (final consolidation).\nTarget structures: I like all the animals, but I prefer horses.\nLexis: animals, prefer, like.\nMaterials: Textbook (p. 94–95).\n\n▪ Warming up (5m): The teacher greets learners and welcomes them. 1, 2, 3. Learn English with me!\n   Review of the previous lesson (flash and say).\n   [T.SS / S.SS]\n▪ Presentation (10-15m): T. reads Nadjib’s final presentation (page 95); PP repeat.\n   [T.SS / SS.T]\n▪ Practice (20-25m): Play the role (page 94): PP practise in pairs.\n   PP write a short text about themselves following Nadjib’s model.\n   [T.S / S.S]\n▪ Use/produce (10-15m): PP present themselves to the class.\n   [S.S / SS.T]",
+   "pages": [],
+   "sample": false
+  },
+  {
+   "order": 55,
+   "segment": 5,
+   "segmentTitle": "Sequence 5: Animals",
+   "unitKind": "week",
+   "unit": 32,
+   "session": "Term 3 exam — Session 1 (60 mn)",
+   "activity": "English",
+   "domain": "Assessment",
+   "topic": "Assessment — Term 3 English exam",
+   "materials": "Pupil's book, flashcards, worksheets, board",
+   "objectives": [
+    "Check the level of achievement of the term's competencies."
+   ],
+   "body": "",
+   "pages": [],
+   "sample": false
+  },
+  {
+   "order": 56,
+   "segment": 5,
+   "segmentTitle": "Sequence 5: Animals",
+   "unitKind": "week",
+   "unit": 32,
+   "session": "Term 3 exam — Session 2 (60 mn)",
+   "activity": "English",
+   "domain": "Assessment",
+   "topic": "Assessment — Term 3 English exam correction and feedback",
+   "materials": "Pupil's book, flashcards, worksheets, board",
+   "objectives": [
+    "Check the level of achievement of the term's competencies."
+   ],
+   "body": "",
    "pages": [],
    "sample": false
   }
