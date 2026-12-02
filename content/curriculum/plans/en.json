@@ -46,7 +46,7 @@
  },
  "5AP": {
   "rubrics": [["I get ready"], ["I listen and interact"], ["I listen and discover"], ["I read and understand"], ["I read and discover"], ["I learn and enjoy"], ["I learn to write"], ["I write"]],
-  "rubricsLast": [["I listen and interact"], ["I listen and discover"], ["I read and understand"], ["I read and discover"], ["I learn and enjoy"], ["I learn to write"], ["I write"], ["I check my progress"]],
+  "rubricsLast": [["I listen and interact"], ["I listen and discover"], ["I read and understand"], ["I read and discover"], ["I read and discover"], ["I learn and enjoy"], ["I learn to write"], ["I check my progress"]],
   "sequences": [
    {"n": 1, "title": "Jobs, Occupations and Hobbies", "term": 1, "sections": [
     {"title": "Jobs, Occupations", "objectives": ["Name/identify common jobs and occupations.", "Ask and answer questions about family members and friends' jobs and occupations.", "Name/identify common places of work."], "lexis": "Jobs with -er, -or, -ist, -ian (farmer, teacher, doctor, dentist, musician); places of work (school, hospital, farm, office, post office)", "grammar": "Present simple: to do, to be, to work; What's her/his job?; Is s/he a doctor?; a, an; in, at", "phonics": "Intonation in simple sentences and wh-questions; sounds /ʒ/ vs /dʒ/"},
