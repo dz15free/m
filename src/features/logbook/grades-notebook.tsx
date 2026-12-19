@@ -19,6 +19,9 @@ import { cn } from "@/lib/utils/cn";
 import {
   annualAverage,
   assessmentOf,
+  continuousMark,
+  examMark,
+  hasContinuous,
   COMPONENTS,
   columnsOf,
   formatMark,
@@ -330,7 +333,17 @@ function Entry({
 
 // ── النتائج ──
 
-const ASSESS_COLS = ["cont", "test", "exam"] as const;
+/** علامات المادة المعروضة قبل معدلها في النتائج: التقويم المستمر (والفرض في المتوسط والثانوي) والاختبار.
+    مادة الابتدائي بعلامة واحدة: معدلها وحده. */
+function partsOf(subjectId: string, stage: Stage): ("cont" | "test" | "exam")[] {
+  if (!hasContinuous(subjectId, stage)) return [];
+  return stage === "primary" ? ["cont", "exam"] : ["cont", "test", "exam"];
+}
+function partMark(marks: MarksSheet[string] | undefined, subjectId: string, stage: Stage, part: "cont" | "test" | "exam") {
+  if (part === "cont") return continuousMark(marks, subjectId, stage);
+  if (part === "exam") return examMark(marks, subjectId, stage);
+  return marks?.[`${subjectId}_test`];
+}
 
 function useResults(cls: ClassDoc, term: Term, stage: Stage, subjects: string[], sheets: MarksSheet[]) {
   const sheet = sheets[term - 1] ?? {};
@@ -358,8 +371,8 @@ function Results({
 }) {
   const t = useTranslations("logbook.grades");
   const r = useResults(cls, term, stage, subjects, sheets);
-  // المتوسط والثانوي: التقويم المستمر والفرض والاختبار ثم معدل المادة
-  const detail = stage !== "primary";
+  // علامات كل مادة (التقويم المستمر، الفرض، الاختبار) ثم معدلها
+  const detail = subjects.some((sub) => partsOf(sub, stage).length);
   return (
     <div className="overflow-x-auto rounded-card bg-surface shadow-card">
       <table className="w-full min-w-max border-collapse text-sm">
@@ -367,7 +380,7 @@ function Results({
           <tr className="bg-canvas text-xs">
             <th rowSpan={detail ? 2 : 1} className="sticky start-0 z-10 bg-canvas px-3 py-2 text-start">{t("student")}</th>
             {subjects.map((s) => (
-              <th key={s} colSpan={detail ? 4 : 1} className="border-x border-line px-2 py-2 font-medium">{label(s)}</th>
+              <th key={s} colSpan={partsOf(s, stage).length + 1} rowSpan={detail && !partsOf(s, stage).length ? 2 : 1} className="border-x border-line px-2 py-2 font-medium">{label(s)}</th>
             ))}
             <th rowSpan={detail ? 2 : 1} className="px-2 py-2">{t("general")}</th>
             <th rowSpan={detail ? 2 : 1} className="px-2 py-2">{t("rank")}</th>
@@ -375,10 +388,14 @@ function Results({
           </tr>
           {detail && (
             <tr className="bg-canvas text-[11px] text-muted">
-              {subjects.flatMap((s) => [
-                ...ASSESS_COLS.map((a) => <th key={`${s}-${a}`} className="px-2 pb-2 font-normal">{t(`assess.${a}`)}</th>),
-                <th key={`${s}-avg`} className="px-2 pb-2 font-semibold text-ink">{t("assess.avg")}</th>,
-              ])}
+              {subjects.flatMap((s) =>
+                partsOf(s, stage).length
+                  ? [
+                      ...partsOf(s, stage).map((a) => <th key={`${s}-${a}`} className="px-2 pb-2 font-normal">{t(`assess.${a}`)}</th>),
+                      <th key={`${s}-avg`} className="px-2 pb-2 font-semibold text-ink">{t("assess.avg")}</th>,
+                    ]
+                  : [],
+              )}
             </tr>
           )}
         </thead>
@@ -387,8 +404,8 @@ function Results({
             <tr key={s.id} className="border-t border-line">
               <th scope="row" className="sticky start-0 bg-surface px-3 py-2 text-start font-medium whitespace-nowrap">{s.last} {s.first}</th>
               {subjects.flatMap((sub) => [
-                ...(detail ? ASSESS_COLS.map((a) => <td key={`${sub}-${a}`} className="px-2 py-2 text-center tabular-nums text-muted">{formatMark(r.sheet[s.id]?.[`${sub}_${a}`])}</td>) : []),
-                <td key={sub} className={cn("px-2 py-2 text-center tabular-nums", detail && "font-semibold")}>{formatMark(subjectAverage(r.sheet[s.id], sub, stage))}</td>,
+                ...partsOf(sub, stage).map((a) => <td key={`${sub}-${a}`} className="px-2 py-2 text-center tabular-nums text-muted">{formatMark(partMark(r.sheet[s.id], sub, stage, a))}</td>),
+                <td key={sub} className={cn("px-2 py-2 text-center tabular-nums", partsOf(sub, stage).length > 0 && "font-semibold")}>{formatMark(subjectAverage(r.sheet[s.id], sub, stage))}</td>,
               ])}
               <td className="px-2 py-2 text-center font-bold tabular-nums">{formatMark(r.general.get(s.id))}</td>
               <td className="px-2 py-2 text-center tabular-nums">{r.rank.get(s.id) ?? ""}</td>
@@ -475,7 +492,7 @@ function PrintSheet({
               if (cols.length < 2) return [];
               return [
                 ...cols.map((c) => <th key={c} className={cellCls}>{columnLabel(t, c, label)}</th>),
-                <th key={`${s}-avg`} className={cn(cellCls, "bg-amber-50 font-bold")}>{stage === "primary" ? t("average") : t("assess.avg")}</th>,
+                <th key={`${s}-avg`} className={cn(cellCls, "bg-amber-50 font-bold")}>{t("assess.avg")}</th>,
               ];
             })}
           </tr>
@@ -521,8 +538,8 @@ function PrintResults({
 }) {
   const t = useTranslations("logbook.grades");
   const r = useResults(cls, term, stage, subjects, sheets);
-  const detail = stage !== "primary";
-  const landscape = (detail ? subjects.length * 4 : subjects.length) > 8;
+  const detail = subjects.some((sub) => partsOf(sub, stage).length);
+  const landscape = subjects.reduce((n, sub) => n + partsOf(sub, stage).length + 1, 0) > 9;
   return (
     <div className="text-[9pt]">
       <style>{`@page { size: A4 ${landscape ? "landscape" : "portrait"}; margin: 10mm; }`}</style>
@@ -533,7 +550,7 @@ function PrintResults({
             <th rowSpan={detail ? 2 : 1} className={cn(cellCls, "w-8")}>{t("num")}</th>
             <th rowSpan={detail ? 2 : 1} className={cn(cellCls, "w-[20%]")}>{t("student")}</th>
             {subjects.map((s) => (
-              <th key={s} colSpan={detail ? 4 : 1} className={cellCls}>{label(s)}</th>
+              <th key={s} colSpan={partsOf(s, stage).length + 1} rowSpan={detail && !partsOf(s, stage).length ? 2 : 1} className={cellCls}>{label(s)}</th>
             ))}
             <th rowSpan={detail ? 2 : 1} className={cn(cellCls, "bg-amber-50")}>{t("general")}</th>
             <th rowSpan={detail ? 2 : 1} className={cellCls}>{t("rank")}</th>
@@ -542,10 +559,14 @@ function PrintResults({
           </tr>
           {detail && (
             <tr className="bg-canvas text-[7.5pt]">
-              {subjects.flatMap((s) => [
-                ...ASSESS_COLS.map((a) => <th key={`${s}-${a}`} className={cellCls}>{t(`assess.${a}`)}</th>),
-                <th key={`${s}-avg`} className={cn(cellCls, "bg-amber-50 font-bold")}>{t("assess.avg")}</th>,
-              ])}
+              {subjects.flatMap((s) =>
+                partsOf(s, stage).length
+                  ? [
+                      ...partsOf(s, stage).map((a) => <th key={`${s}-${a}`} className={cellCls}>{t(`assess.${a}`)}</th>),
+                      <th key={`${s}-avg`} className={cn(cellCls, "bg-amber-50 font-bold")}>{t("assess.avg")}</th>,
+                    ]
+                  : [],
+              )}
             </tr>
           )}
         </thead>
@@ -555,8 +576,8 @@ function PrintResults({
               <td className={cellCls}>{String(i + 1).padStart(2, "0")}</td>
               <td className="border border-ink px-1.5 py-1"><bdi>{st.last} {st.first}</bdi></td>
               {subjects.flatMap((s) => [
-                ...(detail ? ASSESS_COLS.map((a) => <td key={`${s}-${a}`} className={cellCls}>{formatMark(r.sheet[st.id]?.[`${s}_${a}`])}</td>) : []),
-                <td key={s} className={cn(cellCls, detail && "bg-amber-50 font-bold")}>{formatMark(subjectAverage(r.sheet[st.id], s, stage))}</td>,
+                ...partsOf(s, stage).map((a) => <td key={`${s}-${a}`} className={cellCls}>{formatMark(partMark(r.sheet[st.id], s, stage, a))}</td>),
+                <td key={s} className={cn(cellCls, partsOf(s, stage).length > 0 && "bg-amber-50 font-bold")}>{formatMark(subjectAverage(r.sheet[st.id], s, stage))}</td>,
               ])}
               <td className={cn(cellCls, "bg-amber-50 font-bold")}>{formatMark(r.general.get(st.id))}</td>
               <td className={cellCls}>{r.rank.get(st.id) ?? ""}</td>
