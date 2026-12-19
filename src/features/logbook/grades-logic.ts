@@ -1,34 +1,43 @@
-/* دفتر التنقيط: علامات كل فصل لكل قسم. في الابتدائي تُقوَّم اللغة العربية
-   والرياضيات بمركّباتها (كما في كشف النقاط الرسمي) ومعدل المادة هو متوسطها؛
-   بقية المواد بعلامة واحدة. في المتوسط والثانوي لكل مادة ثلاث علامات كما في كشف النقاط الرسمي:
-   التقويم المستمر والفرض والاختبار، ومعدل المادة = (التقويم + الفرض + الاختبار × 2) ÷ 4.
-   العلامات على 10 في الابتدائي، وعلى 20 بعده. */
+/* دفتر التنقيط: علامات كل فصل لكل قسم، ومعدل كل مادة كما في كشوف النقاط المعتمدة.
+   الابتدائي (على 10): المواد اللغوية (العربية، الفرنسية، الإنجليزية، الأمازيغية) والرياضيات لها تقويم مستمر
+   — مركّبات العربية والرياضيات أو علامة واحدة لغيرهما — واختبار، ومعدل المادة = (التقويم المستمر + الاختبار) ÷ 2؛
+   بقية المواد معدلها علامة الاختبار وحدها.
+   المتوسط (على 20): معدل المادة = ((التقويم المستمر + الفرض) ÷ 2 + الاختبار × 2) ÷ 3.
+   الثانوي (على 20): معدل المادة = (التقويم المستمر + الفرض + الاختبار × 2) ÷ 4.
+   ما لم تكتمل علامات المادة يُحسب المعدل بما أُدخل منها (بمعاملاته). */
 
 import type { Stage } from "@/shared/dz/education";
 
 export const TERMS = [1, 2, 3] as const;
 export type Term = (typeof TERMS)[number];
 
+/** مركّبات التقويم المستمر في كشف نقاط العربية والرياضيات (الابتدائي) */
 export const COMPONENTS: Record<string, readonly string[]> = {
   ar: ["oral", "reading", "writing"],
   math: ["numbers", "measures", "data", "geometry"],
 };
+/** مواد الابتدائي ذات التقويم المستمر بعلامة واحدة (اللغات الأجنبية والأمازيغية) */
+const PRIMARY_CONT = new Set(["fr", "en", "tamazight"]);
 
-/** المتوسط والثانوي: علامات المادة في الفصل ومعاملاتها في معدلها (الاختبار ×2). */
+/** أنواع العلامات: التقويم المستمر، الفرض (المتوسط والثانوي)، الاختبار. */
 export const ASSESSMENTS = ["cont", "test", "exam"] as const;
 export type Assessment = (typeof ASSESSMENTS)[number];
-const WEIGHT: Record<Assessment, number> = { cont: 1, test: 1, exam: 2 };
 
 export const scaleFor = (stage: Stage) => (stage === "primary" ? 10 : 20);
 
-/** أعمدة الإدخال لمادة: مركّباتها (الابتدائي)، أو تقويمها وفرضها واختبارها (المتوسط والثانوي)، أو عمود واحد. */
+/** هل للمادة تقويم مستمر واختبار في هذه المرحلة؟ (وإلا فعلامة واحدة: الاختبار) */
+export const hasContinuous = (subjectId: string, stage: Stage) => stage !== "primary" || !!COMPONENTS[subjectId] || PRIMARY_CONT.has(subjectId);
+
+/** أعمدة الإدخال لمادة: المتوسط والثانوي تقويم وفرض واختبار؛ الابتدائي مركّبات التقويم (أو علامته) ثم الاختبار،
+    أو عمود واحد باسم المادة (علامة الاختبار) لبقية المواد. */
 export function columnsOf(subjectId: string, stage: Stage): string[] {
   if (stage !== "primary") return ASSESSMENTS.map((a) => `${subjectId}_${a}`);
   const comps = COMPONENTS[subjectId];
-  return comps ? comps.map((c) => `${subjectId}_${c}`) : [subjectId];
+  if (comps) return [...comps.map((c) => `${subjectId}_${c}`), `${subjectId}_exam`];
+  return PRIMARY_CONT.has(subjectId) ? [`${subjectId}_cont`, `${subjectId}_exam`] : [subjectId];
 }
 
-/** نوع العمود في المتوسط والثانوي («math_exam» ⇐ exam)، وإلا null. */
+/** نوع العمود («math_exam» ⇐ exam، «fr_cont» ⇐ cont)، وإلا null (مركّبة أو مادة بعلامة واحدة). */
 export function assessmentOf(column: string): Assessment | null {
   const a = column.slice(column.lastIndexOf("_") + 1);
   return (ASSESSMENTS as readonly string[]).includes(a) && column.includes("_") ? (a as Assessment) : null;
@@ -53,23 +62,49 @@ const round2 = (n: number) => Math.round(n * 100) / 100;
 const mean = (xs: number[]) => (xs.length ? round2(xs.reduce((a, b) => a + b, 0) / xs.length) : null);
 
 const isMark = (x: unknown): x is number => typeof x === "number" && Number.isFinite(x);
+const markOf = (marks: StudentMarks | undefined, column: string) => (isMark(marks?.[column]) ? marks![column]! : null);
 
-/** معدل المادة: في الابتدائي متوسط ما أُدخل من مركّباتها؛ في المتوسط والثانوي (التقويم + الفرض + الاختبار×2) ÷ 4
-    على ما أُدخل منها (بمعاملاته)، وإن لم يُدخل شيء منها فالعلامة الوحيدة القديمة للمادة إن وُجدت. */
-export function subjectAverage(marks: StudentMarks | undefined, subjectId: string, stage: Stage): number | null {
-  if (!marks) return null;
-  if (stage === "primary") return mean(columnsOf(subjectId, stage).map((c) => marks[c]).filter(isMark));
+/** متوسط موزون لما أُدخل: [[علامة، معامل]…]؛ null إن لم يُدخل شيء. */
+function weighted(parts: [number | null, number][]): number | null {
   let sum = 0;
   let weight = 0;
-  for (const a of ASSESSMENTS) {
-    const v = marks[`${subjectId}_${a}`];
-    if (isMark(v)) {
-      sum += v * WEIGHT[a];
-      weight += WEIGHT[a];
+  for (const [v, w] of parts) {
+    if (v !== null) {
+      sum += v * w;
+      weight += w;
     }
   }
-  if (weight) return round2(sum / weight);
-  return isMark(marks[subjectId]) ? round2(marks[subjectId]) : null;
+  return weight ? round2(sum / weight) : null;
+}
+
+/** علامة التقويم المستمر: متوسط مركّباته في الابتدائي (العربية والرياضيات)، أو علامته. */
+export function continuousMark(marks: StudentMarks | undefined, subjectId: string, stage: Stage): number | null {
+  if (!marks) return null;
+  const comps = stage === "primary" ? COMPONENTS[subjectId] : undefined;
+  if (comps) return mean(comps.map((c) => marks[`${subjectId}_${c}`]).filter(isMark));
+  return markOf(marks, `${subjectId}_cont`);
+}
+
+/** علامة الاختبار (والعلامة الوحيدة للمادة في الابتدائي، أو علامتها القديمة قبل فصل علاماتها). */
+export function examMark(marks: StudentMarks | undefined, subjectId: string, stage: Stage): number | null {
+  if (!marks) return null;
+  if (stage === "primary" && !hasContinuous(subjectId, stage)) return markOf(marks, subjectId);
+  return markOf(marks, `${subjectId}_exam`);
+}
+
+/** معدل المادة حسب المرحلة (انظر رأس الملف). */
+export function subjectAverage(marks: StudentMarks | undefined, subjectId: string, stage: Stage): number | null {
+  if (!marks) return null;
+  const cont = continuousMark(marks, subjectId, stage);
+  const exam = examMark(marks, subjectId, stage);
+  // علامة واحدة قديمة للمادة (قبل فصل التقويم المستمر عن الاختبار) تبقى معدلها
+  if (stage === "primary") return weighted([[cont, 1], [exam, 1]]) ?? (hasContinuous(subjectId, stage) ? markOf(marks, subjectId) : null);
+  const test = markOf(marks, `${subjectId}_test`);
+  const avg =
+    stage === "middle"
+      ? weighted([[weighted([[cont, 1], [test, 1]]), 1], [exam, 2]])
+      : weighted([[cont, 1], [test, 1], [exam, 2]]);
+  return avg ?? markOf(marks, subjectId);
 }
 
 /** المعدل العام: متوسط معدلات المواد المُقوَّمة (المعاملات 1 إلى أن يحدّدها الأستاذ). */
