@@ -947,6 +947,7 @@
       "error": "Saving failed",
       "entryHint": "Type the mark then Enter to move to the next pupil. Each mark is saved immediately.",
       "filled": "{done}/{total} entered",
+      "assess": {"cont": "Continuous assessment", "test": "Test", "exam": "Exam", "avg": "Average"},
       "components": {
         "ar_oral": "Oral expression and communication",
         "ar_reading": "Reading and recitation",

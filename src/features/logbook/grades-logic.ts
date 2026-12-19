@@ -1,6 +1,8 @@
 /* دفتر التنقيط: علامات كل فصل لكل قسم. في الابتدائي تُقوَّم اللغة العربية
    والرياضيات بمركّباتها (كما في كشف النقاط الرسمي) ومعدل المادة هو متوسطها؛
-   بقية المواد بعلامة واحدة. العلامات على 10 في الابتدائي، وعلى 20 بعده. */
+   بقية المواد بعلامة واحدة. في المتوسط والثانوي لكل مادة ثلاث علامات كما في كشف النقاط الرسمي:
+   التقويم المستمر والفرض والاختبار، ومعدل المادة = (التقويم + الفرض + الاختبار × 2) ÷ 4.
+   العلامات على 10 في الابتدائي، وعلى 20 بعده. */
 
 import type { Stage } from "@/shared/dz/education";
 
@@ -12,12 +14,24 @@ export const COMPONENTS: Record<string, readonly string[]> = {
   math: ["numbers", "measures", "data", "geometry"],
 };
 
+/** المتوسط والثانوي: علامات المادة في الفصل ومعاملاتها في معدلها (الاختبار ×2). */
+export const ASSESSMENTS = ["cont", "test", "exam"] as const;
+export type Assessment = (typeof ASSESSMENTS)[number];
+const WEIGHT: Record<Assessment, number> = { cont: 1, test: 1, exam: 2 };
+
 export const scaleFor = (stage: Stage) => (stage === "primary" ? 10 : 20);
 
-/** أعمدة الإدخال لمادة: مركّباتها أو عمود واحد باسمها. */
+/** أعمدة الإدخال لمادة: مركّباتها (الابتدائي)، أو تقويمها وفرضها واختبارها (المتوسط والثانوي)، أو عمود واحد. */
 export function columnsOf(subjectId: string, stage: Stage): string[] {
-  const comps = stage === "primary" ? COMPONENTS[subjectId] : undefined;
+  if (stage !== "primary") return ASSESSMENTS.map((a) => `${subjectId}_${a}`);
+  const comps = COMPONENTS[subjectId];
   return comps ? comps.map((c) => `${subjectId}_${c}`) : [subjectId];
+}
+
+/** نوع العمود في المتوسط والثانوي («math_exam» ⇐ exam)، وإلا null. */
+export function assessmentOf(column: string): Assessment | null {
+  const a = column.slice(column.lastIndexOf("_") + 1);
+  return (ASSESSMENTS as readonly string[]).includes(a) && column.includes("_") ? (a as Assessment) : null;
 }
 
 export type StudentMarks = Record<string, number>;
@@ -38,10 +52,24 @@ const round2 = (n: number) => Math.round(n * 100) / 100;
 
 const mean = (xs: number[]) => (xs.length ? round2(xs.reduce((a, b) => a + b, 0) / xs.length) : null);
 
-/** معدل المادة: متوسط ما أُدخل من مركّباتها. */
+const isMark = (x: unknown): x is number => typeof x === "number" && Number.isFinite(x);
+
+/** معدل المادة: في الابتدائي متوسط ما أُدخل من مركّباتها؛ في المتوسط والثانوي (التقويم + الفرض + الاختبار×2) ÷ 4
+    على ما أُدخل منها (بمعاملاته)، وإن لم يُدخل شيء منها فالعلامة الوحيدة القديمة للمادة إن وُجدت. */
 export function subjectAverage(marks: StudentMarks | undefined, subjectId: string, stage: Stage): number | null {
   if (!marks) return null;
-  return mean(columnsOf(subjectId, stage).map((c) => marks[c]).filter((x): x is number => typeof x === "number" && Number.isFinite(x)));
+  if (stage === "primary") return mean(columnsOf(subjectId, stage).map((c) => marks[c]).filter(isMark));
+  let sum = 0;
+  let weight = 0;
+  for (const a of ASSESSMENTS) {
+    const v = marks[`${subjectId}_${a}`];
+    if (isMark(v)) {
+      sum += v * WEIGHT[a];
+      weight += WEIGHT[a];
+    }
+  }
+  if (weight) return round2(sum / weight);
+  return isMark(marks[subjectId]) ? round2(marks[subjectId]) : null;
 }
 
 /** المعدل العام: متوسط معدلات المواد المُقوَّمة (المعاملات 1 إلى أن يحدّدها الأستاذ). */

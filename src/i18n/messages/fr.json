@@ -947,6 +947,7 @@
       "error": "Échec de l'enregistrement",
       "entryHint": "Tapez la note puis Entrée pour passer à l'élève suivant. Chaque note est enregistrée aussitôt.",
       "filled": "{done}/{total} saisies",
+      "assess": {"cont": "Évaluation continue", "test": "Devoir", "exam": "Composition", "avg": "Moyenne"},
       "components": {
         "ar_oral": "Expression et communication orale",
         "ar_reading": "Lecture et récitation",
