@@ -5,7 +5,8 @@ import { annualAverage, cleanSheet, columnsOf, formatMark, generalAverage, parse
 test("أعمدة المادة حسب المرحلة", () => {
   assert.deepEqual(columnsOf("ar", "primary"), ["ar_oral", "ar_reading", "ar_writing"]);
   assert.deepEqual(columnsOf("islamic", "primary"), ["islamic"]);
-  assert.deepEqual(columnsOf("ar", "middle"), ["ar"]);
+  assert.deepEqual(columnsOf("ar", "middle"), ["ar_cont", "ar_test", "ar_exam"]);
+  assert.deepEqual(columnsOf("math", "secondary"), ["math_cont", "math_test", "math_exam"]);
 });
 
 test("قراءة العلامة", () => {
@@ -26,6 +27,16 @@ test("المعدلات والترتيب", () => {
   const r = ranks(new Map([["a", 7], ["b", 9], ["c", 7], ["d", null], ["e", 5]]));
   assert.deepEqual([r.get("b"), r.get("a"), r.get("c"), r.get("e"), r.get("d")], [1, 2, 2, 4, undefined]);
   assert.equal(annualAverage([7, null, 8]), 7.5);
+});
+
+test("معدل المادة في المتوسط والثانوي: (التقويم + الفرض + الاختبار×2) ÷ 4", () => {
+  assert.equal(subjectAverage({ math_cont: 14, math_test: 12, math_exam: 11 }, "math", "middle"), 12);
+  // ما أُدخل فقط بمعاملاته: تقويم وفرض قبل الاختبار
+  assert.equal(subjectAverage({ math_cont: 15, math_test: 13 }, "math", "secondary"), 14);
+  // علامة قديمة واحدة للمادة تبقى معدلها ما لم تُدخل العلامات الثلاث
+  assert.equal(subjectAverage({ math: 13.5 }, "math", "middle"), 13.5);
+  assert.equal(subjectAverage({ math: 13.5, math_exam: 10 }, "math", "middle"), 10);
+  assert.equal(generalAverage({ ar_cont: 16, ar_test: 14, ar_exam: 12, math: 10 }, ["ar", "math"], "middle"), 11.75);
 });
 
 test("تنظيف الكشف والعرض", () => {

@@ -18,6 +18,7 @@ import { levelById, subjectById, type StageTaxonomy } from "@/shared/taxonomy/ta
 import { cn } from "@/lib/utils/cn";
 import {
   annualAverage,
+  assessmentOf,
   COMPONENTS,
   columnsOf,
   formatMark,
@@ -174,6 +175,13 @@ function ClassGrades({ cls, term, stage, taxonomy }: { cls: ClassDoc; term: Term
   );
 }
 
+/** اسم العمود: نوع التقويم (المتوسط والثانوي)، أو مركّبة المادة (الابتدائي)، أو اسم المادة. */
+function columnLabel(t: ReturnType<typeof useTranslations<"logbook.grades">>, c: string, label: (s: string) => string): string {
+  const a = assessmentOf(c);
+  if (a) return t(`assess.${a}`);
+  return c.includes("_") ? t(`components.${c}` as "components.ar_oral") : label(c);
+}
+
 // ── الإدخال: عمود واحد في كل مرة، تلميذ بعد تلميذ (أسرع على الهاتف) ──
 
 function Entry({
@@ -200,7 +208,7 @@ function Entry({
   const [column, setColumn] = useState(columns[0]?.column ?? "");
   const [status, setStatus] = useState<Record<string, "saving" | "saved" | "error" | "invalid">>({});
   const inputs = useRef<(HTMLInputElement | null)[]>([]);
-  const colLabel = (c: string) => (c.includes("_") ? t(`components.${c}` as "components.ar_oral") : label(c));
+  const colLabel = (c: string) => columnLabel(t, c, label);
   const done = cls.roster.filter((s) => typeof sheet[s.id]?.[column] === "number").length;
   const chip = (c: string, text: string) => (
     <button
@@ -322,6 +330,8 @@ function Entry({
 
 // ── النتائج ──
 
+const ASSESS_COLS = ["cont", "test", "exam"] as const;
+
 function useResults(cls: ClassDoc, term: Term, stage: Stage, subjects: string[], sheets: MarksSheet[]) {
   const sheet = sheets[term - 1] ?? {};
   const general = new Map(cls.roster.map((s) => [s.id, generalAverage(sheet[s.id], subjects, stage)] as const));
@@ -348,27 +358,38 @@ function Results({
 }) {
   const t = useTranslations("logbook.grades");
   const r = useResults(cls, term, stage, subjects, sheets);
+  // المتوسط والثانوي: التقويم المستمر والفرض والاختبار ثم معدل المادة
+  const detail = stage !== "primary";
   return (
     <div className="overflow-x-auto rounded-card bg-surface shadow-card">
       <table className="w-full min-w-max border-collapse text-sm">
         <thead>
           <tr className="bg-canvas text-xs">
-            <th className="sticky start-0 z-10 bg-canvas px-3 py-2 text-start">{t("student")}</th>
+            <th rowSpan={detail ? 2 : 1} className="sticky start-0 z-10 bg-canvas px-3 py-2 text-start">{t("student")}</th>
             {subjects.map((s) => (
-              <th key={s} className="px-2 py-2 font-medium">{label(s)}</th>
+              <th key={s} colSpan={detail ? 4 : 1} className="border-x border-line px-2 py-2 font-medium">{label(s)}</th>
             ))}
-            <th className="px-2 py-2">{t("general")}</th>
-            <th className="px-2 py-2">{t("rank")}</th>
-            {r.showAnnual && <th className="px-2 py-2">{t("annual")}</th>}
+            <th rowSpan={detail ? 2 : 1} className="px-2 py-2">{t("general")}</th>
+            <th rowSpan={detail ? 2 : 1} className="px-2 py-2">{t("rank")}</th>
+            {r.showAnnual && <th rowSpan={detail ? 2 : 1} className="px-2 py-2">{t("annual")}</th>}
           </tr>
+          {detail && (
+            <tr className="bg-canvas text-[11px] text-muted">
+              {subjects.flatMap((s) => [
+                ...ASSESS_COLS.map((a) => <th key={`${s}-${a}`} className="px-2 pb-2 font-normal">{t(`assess.${a}`)}</th>),
+                <th key={`${s}-avg`} className="px-2 pb-2 font-semibold text-ink">{t("assess.avg")}</th>,
+              ])}
+            </tr>
+          )}
         </thead>
         <tbody>
           {cls.roster.map((s) => (
             <tr key={s.id} className="border-t border-line">
               <th scope="row" className="sticky start-0 bg-surface px-3 py-2 text-start font-medium whitespace-nowrap">{s.last} {s.first}</th>
-              {subjects.map((sub) => (
-                <td key={sub} className="px-2 py-2 text-center tabular-nums">{formatMark(subjectAverage(r.sheet[s.id], sub, stage))}</td>
-              ))}
+              {subjects.flatMap((sub) => [
+                ...(detail ? ASSESS_COLS.map((a) => <td key={`${sub}-${a}`} className="px-2 py-2 text-center tabular-nums text-muted">{formatMark(r.sheet[s.id]?.[`${sub}_${a}`])}</td>) : []),
+                <td key={sub} className={cn("px-2 py-2 text-center tabular-nums", detail && "font-semibold")}>{formatMark(subjectAverage(r.sheet[s.id], sub, stage))}</td>,
+              ])}
               <td className="px-2 py-2 text-center font-bold tabular-nums">{formatMark(r.general.get(s.id))}</td>
               <td className="px-2 py-2 text-center tabular-nums">{r.rank.get(s.id) ?? ""}</td>
               {r.showAnnual && <td className="px-2 py-2 text-center font-semibold tabular-nums">{formatMark(r.annual.get(s.id))}</td>}
@@ -453,8 +474,8 @@ function PrintSheet({
               const cols = columnsOf(s, stage);
               if (cols.length < 2) return [];
               return [
-                ...cols.map((c) => <th key={c} className={cellCls}>{t(`components.${c}` as "components.ar_oral")}</th>),
-                <th key={`${s}-avg`} className={cn(cellCls, "bg-amber-50 font-bold")}>{t("average")}</th>,
+                ...cols.map((c) => <th key={c} className={cellCls}>{columnLabel(t, c, label)}</th>),
+                <th key={`${s}-avg`} className={cn(cellCls, "bg-amber-50 font-bold")}>{stage === "primary" ? t("average") : t("assess.avg")}</th>,
               ];
             })}
           </tr>
@@ -500,7 +521,8 @@ function PrintResults({
 }) {
   const t = useTranslations("logbook.grades");
   const r = useResults(cls, term, stage, subjects, sheets);
-  const landscape = subjects.length > 8;
+  const detail = stage !== "primary";
+  const landscape = (detail ? subjects.length * 4 : subjects.length) > 8;
   return (
     <div className="text-[9pt]">
       <style>{`@page { size: A4 ${landscape ? "landscape" : "portrait"}; margin: 10mm; }`}</style>
@@ -508,25 +530,34 @@ function PrintResults({
       <table className="w-full border-collapse">
         <thead>
           <tr className="bg-canvas text-[8pt]">
-            <th className={cn(cellCls, "w-8")}>{t("num")}</th>
-            <th className={cn(cellCls, "w-[20%]")}>{t("student")}</th>
+            <th rowSpan={detail ? 2 : 1} className={cn(cellCls, "w-8")}>{t("num")}</th>
+            <th rowSpan={detail ? 2 : 1} className={cn(cellCls, "w-[20%]")}>{t("student")}</th>
             {subjects.map((s) => (
-              <th key={s} className={cellCls}>{label(s)}</th>
+              <th key={s} colSpan={detail ? 4 : 1} className={cellCls}>{label(s)}</th>
             ))}
-            <th className={cn(cellCls, "bg-amber-50")}>{t("general")}</th>
-            <th className={cellCls}>{t("rank")}</th>
-            {r.showAnnual && <th className={cn(cellCls, "bg-amber-50")}>{t("annual")}</th>}
-            <th className={cn(cellCls, "w-[14%]")}>{t("remarks")}</th>
+            <th rowSpan={detail ? 2 : 1} className={cn(cellCls, "bg-amber-50")}>{t("general")}</th>
+            <th rowSpan={detail ? 2 : 1} className={cellCls}>{t("rank")}</th>
+            {r.showAnnual && <th rowSpan={detail ? 2 : 1} className={cn(cellCls, "bg-amber-50")}>{t("annual")}</th>}
+            <th rowSpan={detail ? 2 : 1} className={cn(cellCls, "w-[14%]")}>{t("remarks")}</th>
           </tr>
+          {detail && (
+            <tr className="bg-canvas text-[7.5pt]">
+              {subjects.flatMap((s) => [
+                ...ASSESS_COLS.map((a) => <th key={`${s}-${a}`} className={cellCls}>{t(`assess.${a}`)}</th>),
+                <th key={`${s}-avg`} className={cn(cellCls, "bg-amber-50 font-bold")}>{t("assess.avg")}</th>,
+              ])}
+            </tr>
+          )}
         </thead>
         <tbody>
           {cls.roster.map((st, i) => (
             <tr key={st.id} className="break-inside-avoid">
               <td className={cellCls}>{String(i + 1).padStart(2, "0")}</td>
               <td className="border border-ink px-1.5 py-1"><bdi>{st.last} {st.first}</bdi></td>
-              {subjects.map((s) => (
-                <td key={s} className={cellCls}>{formatMark(subjectAverage(r.sheet[st.id], s, stage))}</td>
-              ))}
+              {subjects.flatMap((s) => [
+                ...(detail ? ASSESS_COLS.map((a) => <td key={`${s}-${a}`} className={cellCls}>{formatMark(r.sheet[st.id]?.[`${s}_${a}`])}</td>) : []),
+                <td key={s} className={cn(cellCls, detail && "bg-amber-50 font-bold")}>{formatMark(subjectAverage(r.sheet[st.id], s, stage))}</td>,
+              ])}
               <td className={cn(cellCls, "bg-amber-50 font-bold")}>{formatMark(r.general.get(st.id))}</td>
               <td className={cellCls}>{r.rank.get(st.id) ?? ""}</td>
               {r.showAnnual && <td className={cn(cellCls, "bg-amber-50 font-bold")}>{formatMark(r.annual.get(st.id))}</td>}
